@@ -69,12 +69,13 @@ def start_browser(entry):
             minor,
             entry,
         )
-        if urlopen(url_path).getcode() != 200:
-            url_path = "https://grass.osgeo.org/grass%s%s/manuals/addons/%s.html" % (
-                major,
-                minor,
-                entry,
-            )
+        with urlopen(url_path) as response:
+            if response.getcode() != 200:
+                url_path = "https://grass.osgeo.org/grass%s%s/manuals/addons/%s.html" % (
+                    major,
+                    minor,
+                    entry,
+                )
     else:
         # The site is preferred, but it may not be there at all or it may miss
         # a page, e.g., when a tool was compiled after the site was built.
